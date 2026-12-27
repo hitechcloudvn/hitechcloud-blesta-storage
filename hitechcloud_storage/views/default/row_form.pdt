@@ -1,0 +1,36 @@
+<?php
+$this->Widget->clear();
+$this->Widget->setLinkButtons([[
+    'name' => $this->_('HiTechCloud.back', true),
+    'icon' => 'bi bi-arrow-left me-1',
+    'attributes' => ['href' => $this->base_uri . 'settings/company/modules/manage/' . ($module->id ?? '')],
+]]);
+$this->Form->create(null, ['class' => 'disable-on-submit']);
+$this->Widget->create($this->_($title, true));
+?>
+<div class="mb-3">
+    <label for="account_name" class="form-label"><?php $this->_('HiTechCloud.account_name'); ?></label>
+    <?php $this->Form->fieldText('account_name', $vars->account_name ?? null, ['id' => 'account_name', 'class' => 'form-control']); ?>
+</div>
+<div class="mb-3">
+    <label for="environment" class="form-label"><?php $this->_('HiTechCloud.environment'); ?></label>
+    <?php $this->Form->fieldSelect('environment', ['ote' => $this->_('HiTechCloud.environment.ote', true), 'production' => $this->_('HiTechCloud.environment.production', true)], $vars->environment ?? 'ote', ['id' => 'environment', 'class' => 'form-select']); ?>
+</div>
+<div class="mb-3">
+    <label for="token" class="form-label"><?php $this->_('HiTechCloud.token'); ?></label>
+    <?php $this->Form->fieldPassword('token', ['id' => 'token', 'class' => 'form-control', 'autocomplete' => 'off']); ?>
+    <?php if (!empty($editing)) { ?><div class="form-text"><?php $this->_('HiTechCloud.token.keep'); ?></div><?php } ?>
+</div>
+<div class="form-check mb-3">
+    <?php $this->Form->fieldCheckbox('pay_with_credit', 'true', ($vars->pay_with_credit ?? 'true') === 'true', ['id' => 'pay_with_credit', 'class' => 'form-check-input']); ?>
+    <label for="pay_with_credit" class="form-check-label"><?php $this->_('HiTechCloud.pay_with_credit'); ?></label>
+</div>
+<div class="form-check mb-3">
+    <?php $this->Form->fieldCheckbox('customer_contact', 'true', ($vars->customer_contact ?? 'true') === 'true', ['id' => 'customer_contact', 'class' => 'form-check-input']); ?>
+    <label for="customer_contact" class="form-check-label"><?php $this->_('HiTechCloud.customer_contact'); ?></label>
+</div>
+<?php $this->Widget->footer(); ?>
+<div class="d-flex justify-content-end"><?php $this->Form->fieldSubmit('save', $this->_('HiTechCloud.save', true), ['class' => 'btn btn-primary']); ?></div>
+<?php
+$this->Widget->end();
+$this->Form->end();

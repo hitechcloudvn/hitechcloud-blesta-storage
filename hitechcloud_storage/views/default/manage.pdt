@@ -1,0 +1,61 @@
+<?php
+$this->Widget->clear();
+$this->Widget->setLinkButtons([[
+    'name' => $this->_('HiTechCloud.add_row', true),
+    'attributes' => ['href' => $this->base_uri . 'settings/company/modules/addrow/' . $module->id],
+]]);
+$this->Widget->create($this->_('HiTechCloud.accounts', true));
+$rows = $module->rows ?? [];
+if (count($rows) > 0) { ?>
+<table class="table">
+    <tbody>
+    <?php foreach ($rows as $row) { ?>
+        <tr>
+            <td><?php echo $this->Html->safe($row->meta->account_name ?? ''); ?> <span class="text-muted">(<?php echo $this->Html->safe($row->meta->environment ?? ''); ?>)</span></td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-outline-secondary" href="<?php echo $this->Html->safe($this->base_uri . 'settings/company/modules/editrow/' . $module->id . '/' . $row->id . '/'); ?>"><?php $this->_('HiTechCloud.edit'); ?></a>
+                <?php
+                $this->Form->create($this->base_uri . 'settings/company/modules/deleterow/', ['class' => 'd-inline']);
+                $this->Form->fieldHidden('id', $module->id);
+                $this->Form->fieldHidden('row_id', $row->id);
+                ?>
+                <button type="button" class="btn btn-sm btn-outline-danger modal-confirm-delete" data-confirm-message="<?php echo $this->Html->safe($this->_('HiTechCloud.confirm_delete', true)); ?>"><?php $this->_('HiTechCloud.delete'); ?></button>
+                <?php $this->Form->end(); ?>
+            </td>
+        </tr>
+    <?php } ?>
+    </tbody>
+</table>
+<?php } else { ?>
+<p class="text-muted p-3"><?php $this->_('HiTechCloud.no_accounts'); ?></p>
+<?php }
+$this->Widget->end();
+
+if (empty($registrar) && count($rows) > 0) {
+    $this->Widget->clear();
+    $this->Widget->create($this->_('HiTechCloud.import', true));
+    if (!empty($import)) { ?>
+    <div class="alert alert-info">
+        <?php $this->_('HiTechCloud.import.created'); ?>: <?php echo $this->Html->safe(implode(', ', $import['created'])); ?>
+        <?php if (!empty($import['errors'])) { ?><br><?php $this->_('HiTechCloud.import.errors'); ?>: <?php echo $this->Html->safe(implode(' | ', $import['errors'])); ?><?php } ?>
+    </div>
+    <?php }
+    $this->Form->create(null, ['class' => 'disable-on-submit']);
+    $this->Form->fieldHidden('hitechcloud_import', '1');
+    ?>
+    <p class="text-muted"><?php $this->_('HiTechCloud.import.help'); ?></p>
+    <?php foreach (['row_id' => $rows[0]->id, 'package_group_id' => '', 'markup' => '1.2', 'fixed' => '0', 'rounding' => '1000', 'currency' => 'VND', 'rate' => '1', 'only' => ''] as $name => $default) {
+        if ($name === 'row_id') {
+            $this->Form->fieldHidden('row_id', $vars->row_id ?? $default);
+            continue;
+        } ?>
+    <div class="mb-3">
+        <label class="form-label" for="hc_<?php echo $name; ?>"><?php $this->_('HiTechCloud.import.' . ($name === 'package_group_id' ? 'group' : $name)); ?></label>
+        <?php $this->Form->fieldText($name, $vars->{$name} ?? $default, ['id' => 'hc_' . $name, 'class' => 'form-control']); ?>
+    </div>
+    <?php } ?>
+    <div class="d-flex justify-content-end"><?php $this->Form->fieldSubmit('save', $this->_('HiTechCloud.import', true), ['class' => 'btn btn-primary']); ?></div>
+    <?php
+    $this->Form->end();
+    $this->Widget->end();
+}

@@ -1,0 +1,25 @@
+<?php if (empty($provisioned)) { ?>
+<p><?php $this->_('HiTechCloud.not_provisioned'); ?></p>
+<?php return; } ?>
+<?php if (!empty($unpaid)) { ?>
+<div class="alert alert-warning">
+    <?php $this->_('HiTechCloud.unpaid', false, $this->Html->safe($unpaid)); ?>
+    <?php $this->Form->create(); $this->Form->fieldHidden('hitechcloud_action', 'pay_invoice'); ?>
+    <button type="submit" class="btn btn-sm btn-warning mt-2"><?php $this->_('HiTechCloud.pay_now'); ?></button>
+    <?php $this->Form->end(); ?>
+</div>
+<?php } ?>
+<?php if (!empty($buttons)) { ?>
+<div class="mb-3">
+    <?php foreach ($buttons as $key => $def) {
+        $this->Form->create(null, ['class' => 'd-inline']);
+        $this->Form->fieldHidden('hitechcloud_action', $key); ?>
+        <button type="submit" class="btn btn-sm btn-outline-primary"><?php echo $this->Html->safe($def['label_en']); ?></button>
+        <?php $this->Form->end();
+    } ?>
+</div>
+<?php } ?>
+<?php foreach ($read as $label => $html) { ?>
+<h6><?php echo $this->Html->safe($label); ?></h6>
+<?php echo $html; // escaped by HiTechCloud\Blesta\Support::table() ?>
+<?php } ?>
