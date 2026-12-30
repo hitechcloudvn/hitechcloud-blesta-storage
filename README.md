@@ -1,8 +1,18 @@
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Storage & Backup for Blesta: Blesta packages backed by HiTechCloud Storage & Backup, ordered and renewed for you"></p>
+
 # HiTechCloud Storage & Backup for Blesta
 
-[Tiếng Việt](README.vi.md) · Part of the [HiTechCloud reseller modules for Blesta](https://github.com/hitechcloudvn/hitechcloud-blesta-core)
+**English** · [Tiếng Việt](README.vi.md)
 
-Blesta module **`hitechcloud_storage`** that resells HiTechCloud Storage & Backup (vStorage, Cloud Object Storage (S3), Enterprise File Storage, HA-NAS, Cloud Backup) from [my.hitechcloud.vn](https://my.hitechcloud.vn) through the public User API. Customers order and pay in Blesta; the module orders the service on your HiTechCloud reseller account and pays it from your account credit.
+Blesta module `hitechcloud_storage` for companies that resell HiTechCloud: vStorage, Cloud Object Storage (S3), Enterprise File Storage, HA-NAS and Cloud Backup. The customer orders and pays in Blesta; the module orders the service on your [my.hitechcloud.vn](https://my.hitechcloud.vn) account through the public User API and pays it from your credit. Shared code comes from [hitechcloud-blesta-core](https://github.com/hitechcloudvn/hitechcloud-blesta-core) and is already inside the release zip.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-blesta-storage-en.pptx), [PDF](docs/presentation/hitechcloud-blesta-storage-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the Blesta module does: Order from addService; HiTechCloud tab; Renewal; Product import; Explicit suspension; Upgrade and cancel"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Service activated → Order sent → Credit payment → Storage ready"></p>
 
 ## Requirements
 
@@ -10,9 +20,9 @@ Blesta 5.x / 6.x, PHP 8.2+, a my.hitechcloud.vn account with a personal access t
 
 ## Install
 
-1. Download `hitechcloud-blesta-storage-vX.Y.Z.zip` from [Releases](../../releases) and extract it into `components/modules/` (you get `components/modules/hitechcloud_storage/` with its dependencies in `vendor/`).
+1. Download `hitechcloud-blesta-storage-vX.Y.Z.zip` from [Releases](https://github.com/hitechcloudvn/hitechcloud-blesta-storage/releases) and extract it into `components/modules/` (you get `components/modules/hitechcloud_storage/` with its dependencies in `vendor/`).
 2. Settings → Company → Modules → Available → install **HiTechCloud Storage & Backup**, then add an account: environment **OTE sandbox** first, token, *pay upstream invoices from account credit*.
-3. On the module's manage page use **Import products** (markup, rounding, currency/rate) — packages are created inactive; review and activate them. Or create a package by hand and pick the HiTechCloud product.
+3. On the module's manage page use **Import products** (markup, rounding, currency/rate); packages are created inactive; review and activate them. Or create a package by hand and pick the HiTechCloud product.
 
 ## Function mapping
 
@@ -29,7 +39,7 @@ Blesta 5.x / 6.x, PHP 8.2+, a my.hitechcloud.vn account with a personal access t
 | Service info, HiTechCloud tab | Upstream details |
 | Import products | Module manage page: creates inactive packages with marked-up prices, one per HiTechCloud cycle (1/3/6 months, 1-5 years) |
 
-## Limitations (honest)
+## Limitations
 
 - Operations the User API does not offer **fail with a clear error** instead of pretending to succeed.
 - The upstream service is billed to your HiTechCloud account when it is created.
@@ -42,3 +52,7 @@ This module was **not** run inside a real Blesta installation: Blesta is commerc
 ## License
 
 MIT
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
